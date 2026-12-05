@@ -31,4 +31,41 @@ public void showRocket() {
   public double getCenterY() {
     return myCenterY;
   }
+  
+  public void accelerate(double amount) {
+    double direction = myPointDirection * (Math.PI / 180);
+  
+    myXspeed += amount * Math.cos(direction) * 0.15;
+    myYspeed += amount * Math.sin(direction) * 0.15;
+  }
+  
+  public void move() {
+    myCenterX += myXspeed;
+    myCenterY += myYspeed;
+    
+    myXspeed *= 0.99;
+    myYspeed *= 0.99;
+  
+    if (myCenterX > width)
+      myCenterX = 0;
+    else if (myCenterX < 0)
+      myCenterX = width;
+  
+    if (myCenterY > height)
+      myCenterY = 0;
+    else if (myCenterY < 0)
+      myCenterY = height;
+  }
+  
+  public double getXspeed() {
+    return myXspeed;
+  }
+
+  public double getYspeed() {
+    return myYspeed;
+  }
+  
+  public double getPointDirection() {
+    return myPointDirection;
+  }
 }
